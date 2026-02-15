@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Lost & Found</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🏛️ School Lost & Found</h1>
+        <nav>
+            <a href="#" onclick="showSection('home-section')">Home</a>
+            <a href="#" onclick="showSection('report-section')">Report Item</a>
+            <a href="#" onclick="showSection('browse-section')">Browse Items</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HOME SECTION -->
+        <section id="home-section">
+            <h2>Welcome to our School Lost & Found</h2>
+            <p>Did you lose something? Or maybe you found something? You're in the right place!</p>
+
+            <div class="action-buttons">
+                <button onclick="showSection('report-section')" class="btn-primary">📝 Report an Item</button>
+                <button onclick="showSection('browse-section')" class="btn-secondary">🔍 Browse Lost Items</button>
+            </div>
+
+            <div class="info-box">
+                <h3>How it Works</h3>
+                <ol>
+                    <li><strong>Report:</strong> Fill out a form if you lost or found an item.</li>
+                    <li><strong>Browse:</strong> Check the list to see if your item has been found.</li>
+                    <li><strong>Connect:</strong> Use the contact info to retrieve your item.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- REPORT SECTION -->
+        <section id="report-section" class="hidden">
+            <h2>📝 Report a Lost or Found Item</h2>
+            <form id="report-form">
+                <label for="type">I am reporting a:</label>
+                <select id="type" name="type" required>
+                    <option value="lost">Lost Item</option>
+                    <option value="found">Found Item</option>
+                </select>
+
+                <label for="item-name">Item Name:</label>
+                <input type="text" id="item-name" name="item-name" placeholder="e.g., Blue Fedora Hat" required>
+
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" placeholder="Describe the item (color, size, brand, etc.)"
+                    rows="4" required></textarea>
+
+                <label for="date">Date Lost/Found:</label>
+                <input type="date" id="date" name="date" required>
+
+                <label for="image">Upload Image (Optional):</label>
+                <input type="file" id="image" name="image" accept="image/*">
+
+                <label for="contact">Contact Email/Phone:</label>
+                <input type="text" id="contact" name="contact" placeholder="how to contact you" required>
+
+                <button type="submit" class="btn-primary">Submit Report</button>
+            </form>
+        </section>
+
+        <!-- BROWSE SECTION -->
+        <section id="browse-section" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>📦 Browse Reported Items</h2>
+                <div id="search-bar">
+                    <input type="text" id="search-input" placeholder="Search for items..." style="width: 250px;">
+                </div>
+            </div>
+
+            <div id="items-container">
+                <p>Loading items...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FBLA Website Design Project</p>
+    </footer>
+
+    <!-- Link to our JavaScript file -->
+    <script src="script.js"></script>
+</body>
+
+</html>
